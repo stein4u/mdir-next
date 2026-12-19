@@ -1,0 +1,28 @@
+[package]
+name = "mdir-next"
+version = "0.1.0"
+edition = "2024"
+description = "MDIR III style two-panel TUI file manager"
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1"
+chardetng = "1.0.0"
+chrono = "0.4"
+crossbeam-channel = "0.5"
+encoding_rs = "0.8.44"
+jwalk = "=0.8.1"
+memmap2 = "0.9.12"
+mimalloc = "0.1"
+ratatui = "0.30"
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+unicode-width = "0.2"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
