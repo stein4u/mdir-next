@@ -4,6 +4,7 @@ Windows 11 64비트용 두 창 파일 관리자입니다.
 Rust를 설치하거나 직접 빌드할 필요는 없습니다.
 
 설치
+  mdir-next-0.1.0-setup.zip 의 압축을 푼 뒤
   mdir-next-0.1.0-setup.exe 를 실행합니다.
   관리자 권한은 필요 없습니다.
 

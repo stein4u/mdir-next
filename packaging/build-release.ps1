@@ -50,11 +50,19 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 $setup = Join-Path $dist "mdir-next-0.1.0-setup.exe"
+$setupZip = Join-Path $dist "mdir-next-0.1.0-setup.zip"
+if (Test-Path -LiteralPath $setupZip) {
+    Remove-Item -LiteralPath $setupZip -Force
+}
+Compress-Archive -Path $setup -DestinationPath $setupZip
+
 $download = Join-Path $root "landing\download"
 New-Item -ItemType Directory -Force -Path $download | Out-Null
-Copy-Item -LiteralPath $setup -Destination (Join-Path $download "mdir-next-0.1.0-setup.exe") -Force
+Get-ChildItem -LiteralPath $download -Filter "*.exe" -ErrorAction SilentlyContinue | Remove-Item -Force
+Copy-Item -LiteralPath $setupZip -Destination (Join-Path $download "mdir-next-0.1.0-setup.zip") -Force
 Copy-Item -LiteralPath $zip -Destination (Join-Path $download "mdir-next-0.1.0-windows-x64.zip") -Force
 
 Write-Output "release exe : $exe"
 Write-Output "setup       : $setup"
+Write-Output "setup zip   : $setupZip"
 Write-Output "zip         : $zip"
